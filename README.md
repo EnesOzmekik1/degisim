@@ -2,6 +2,8 @@
 
 Kilo, ölçü, kalori ve gelişim fotoğraflarını takip eden, iPhone ana ekranına eklenen çevrimdışı web uygulaması.
 
+**Uygulama:** https://enesozmekik1.github.io/degisim/
+
 ## Gizlilik
 - Tüm veriler yalnızca cihazdaki IndexedDB'de durur. Hiçbir veri internete gönderilmez.
 - Analytics, harici font, CDN ve harici istek yoktur; Content-Security-Policy ile de engellenmiştir.
