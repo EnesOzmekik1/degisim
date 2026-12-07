@@ -1,5 +1,5 @@
 export const APP_NAME = 'Değişim';
-export const VERSION = '1.0.1'; // sw.js içindeki VERSION ile aynı olmalı
+export const VERSION = '1.0.2'; // sw.js içindeki VERSION ile aynı olmalı
 export const SCHEMA_VERSION = 1; // data.json şeması
 
 export const HOME_SCALE = 'Ev tartısı';

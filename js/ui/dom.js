@@ -56,7 +56,8 @@ export const confirmBox = (title, message, ok = 'Evet') => new Promise(resolve =
   ], { onclose: () => resolve(answer) });
 });
 
-/** Alan tanımından form. type: date | num | text | area | select | check */
+/** Alan tanımından form. type: date | num | text | area | select | check
+ *  Eksi değer alan sayılarda (min < 0) decimal klavye açılmaz: iOS'ta eksi tuşu yok. */
 export function fields(defs) {
   const list = defs.filter(Boolean);
   const inputs = {};
@@ -68,7 +69,7 @@ export function fields(defs) {
         : type === 'area' ? h('textarea', { ...common, rows: 2, value: d.value ?? '' })
           : type === 'check' ? h('input', { ...common, type: 'checkbox', checked: !!d.value })
             : type === 'date' ? h('input', { ...common, type: 'date', max: today(), value: d.value ?? today() })
-              : h('input', { ...common, type: 'text', inputmode: type === 'num' && !(d.min < 0) ? 'decimal' : null, // iOS decimal klavyesinde eksi yok autocomplete: 'off', value: type === 'num' ? String(d.value ?? '').replace('.', ',') : d.value ?? '' });
+              : h('input', { ...common, type: 'text', inputmode: type === 'num' && !(d.min < 0) ? 'decimal' : null, autocomplete: 'off', value: type === 'num' ? String(d.value ?? '').replace('.', ',') : d.value ?? '' });
     return h('label', { class: type === 'check' ? 'field check' : 'field' }, h('span', {}, d.label), el);
   });
   /** Değerleri okur; geçersizse uyarır ve null döner. */

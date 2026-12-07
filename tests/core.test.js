@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { DEFAULT_SETTINGS, DIET_SCALE, HOME_SCALE, VERSION } from '../js/config.js';
@@ -102,4 +103,10 @@ test('service worker listesi ve sürümü güncel', () => {
       if (f.isFile() && /\.(js|css|png)$/.test(f.name)) assert.ok(sw.includes(`'${dir}/${f.name}'`), `${dir}/${f.name} sw.js listesinde yok`);
     }
   }
+});
+
+test('tüm JS dosyaları sözdizimi denetiminden geçer', () => {
+  const root = new URL('..', import.meta.url).pathname;
+  const files = ['sw.js', ...readdirSync(`${root}js`, { recursive: true }).filter(f => f.endsWith('.js')).map(f => `js/${f}`)];
+  for (const f of files) execFileSync(process.execPath, ['--check', f], { cwd: root, stdio: 'pipe' });
 });
