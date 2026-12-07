@@ -1,0 +1,16 @@
+{
+  "app": "degisim",
+  "schemaVersion": 1,
+  "settings": { "height": 170, "goalKg": 70 },
+  "weights": [
+    { "date": "2026-01-05", "kg": 80, "scale": "Ev tartısı", "note": "ÖRNEK sahte kayıt" },
+    { "date": "2026-02-02", "kg": "78,5", "scale": "Diyetisyen hassas tartı" },
+    { "date": "2026-03-02", "kg": 77.2, "regl": true }
+  ],
+  "measures": [
+    { "date": "2026-01-05", "values": { "Bel": 90, "Alt göbek": 100, "Örnek özel alan": 40 } },
+    { "date": "2026-03-02", "values": { "Bel": 84, "Alt göbek": 95 } }
+  ],
+  "calories": [{ "date": "2026-03-02", "kcal": 1600, "note": "ÖRNEK" }],
+  "wins": [{ "date": "2026-02-10", "text": "ÖRNEK: merdiven daha kolay geldi" }]
+}
