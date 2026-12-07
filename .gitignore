@@ -1,0 +1,8 @@
+# Kişisel veri yanlışlıkla commit edilmesin
+*.zip
+*yedek*
+*veri*.json
+.DS_Store
+.env
+.claude/
+node_modules/
