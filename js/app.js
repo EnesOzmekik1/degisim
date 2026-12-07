@@ -51,15 +51,15 @@ async function refresh() {
 
 function registerWorker() {
   if (!('serviceWorker' in navigator)) return;
-  const hadController = !!navigator.serviceWorker.controller;
-  let reloading = false;
+  // Yalnızca kullanıcı "Yenile" dediyse yeniden yüklenir
+  let wanted = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController && !reloading) { reloading = true; location.reload(); }
+    if (wanted) { wanted = false; location.reload(); }
   });
   navigator.serviceWorker.register('sw.js').then(reg => {
     const banner = worker => {
       if (!navigator.serviceWorker.controller || document.querySelector('.update')) return;
-      document.body.append(h('div', { class: 'update', role: 'status' }, h('span', {}, 'Yeni sürüm hazır'), button('Yenile', () => worker.postMessage('skip'), 'primary')));
+      document.body.append(h('div', { class: 'update', role: 'status' }, h('span', {}, 'Yeni sürüm hazır'), button('Yenile', () => { wanted = true; worker.postMessage('skip'); }, 'primary')));
     };
     if (reg.waiting) banner(reg.waiting);
     reg.addEventListener('updatefound', () => {
