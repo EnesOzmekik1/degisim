@@ -57,14 +57,17 @@ function registerWorker() {
     if (wanted) { wanted = false; location.reload(); }
   });
   navigator.serviceWorker.register('sw.js').then(reg => {
-    const banner = worker => {
+    const banner = () => {
       if (!navigator.serviceWorker.controller || document.querySelector('.update')) return;
-      document.body.append(h('div', { class: 'update', role: 'status' }, h('span', {}, 'Yeni sürüm hazır'), button('Yenile', () => { wanted = true; worker.postMessage('skip'); }, 'primary')));
+      document.body.append(h('div', { class: 'update', role: 'status' }, h('span', {}, 'Yeni sürüm hazır'), button('Yenile', () => {
+        wanted = true;
+        if (reg.waiting) reg.waiting.postMessage('skip'); else location.reload(); // en son bekleyen sürüm
+      }, 'primary')));
     };
-    if (reg.waiting) banner(reg.waiting);
+    if (reg.waiting) banner();
     reg.addEventListener('updatefound', () => {
       const worker = reg.installing;
-      worker.addEventListener('statechange', () => { if (worker.state === 'installed') banner(worker); });
+      worker.addEventListener('statechange', () => { if (worker.state === 'installed') banner(); });
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
   }).catch(() => {});
