@@ -32,6 +32,7 @@ export function weightForm(refresh, record) {
   }, { onDelete: record && (async () => { await remove('weights', record.id); refresh(); }) });
   const input = form.inputs.kg;
   input.classList.add('huge');
+  if (!record) input.closest('label').after(h('button', { type: 'submit', class: 'btn primary wide' }, 'Kaydet'));
   input.focus();
   input.select();
 }

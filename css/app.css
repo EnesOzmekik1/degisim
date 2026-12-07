@@ -109,6 +109,9 @@ input.huge { font-size: 2.4rem; font-weight: 800; text-align: center; }
 .sheet-wrap.over { z-index: 55; }
 .sheet { width: 100%; max-width: 560px; max-height: calc(100% - env(safe-area-inset-top) - 12px); overflow-y: auto; overscroll-behavior: contain; background: var(--card); border-radius: 22px 22px 0 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); animation: up .2s ease-out; }
 .sheet.full { height: 100%; }
+/* Hızlı kilo girişi üstte açılır: klavye düğmeyi örtmesin */
+.sheet-wrap:has(input.huge) { align-items: flex-start; padding-top: env(safe-area-inset-top); }
+.sheet-wrap:has(input.huge) .sheet { border-radius: 0 0 22px 22px; }
 .sheet > header { display: flex; align-items: center; gap: 8px; }
 .sheet > header h2 { flex: 1; margin: 0; }
 @keyframes up { from { transform: translateY(30px); } }

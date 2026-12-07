@@ -68,7 +68,7 @@ export function fields(defs) {
         : type === 'area' ? h('textarea', { ...common, rows: 2, value: d.value ?? '' })
           : type === 'check' ? h('input', { ...common, type: 'checkbox', checked: !!d.value })
             : type === 'date' ? h('input', { ...common, type: 'date', max: today(), value: d.value ?? today() })
-              : h('input', { ...common, type: 'text', inputmode: type === 'num' ? 'decimal' : null, autocomplete: 'off', value: type === 'num' ? String(d.value ?? '').replace('.', ',') : d.value ?? '' });
+              : h('input', { ...common, type: 'text', inputmode: type === 'num' && !(d.min < 0) ? 'decimal' : null, // iOS decimal klavyesinde eksi yok autocomplete: 'off', value: type === 'num' ? String(d.value ?? '').replace('.', ',') : d.value ?? '' });
     return h('label', { class: type === 'check' ? 'field check' : 'field' }, h('span', {}, d.label), el);
   });
   /** Değerleri okur; geçersizse uyarır ve null döner. */
