@@ -83,7 +83,7 @@ input.huge { font-size: 2.4rem; font-weight: 800; text-align: center; }
 .chip { flex: 1 0 auto; min-height: 44px; padding: 6px 12px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
 
-.chart { width: 100%; height: auto; touch-action: manipulation; overflow: visible; }
+.chart { width: 100%; height: auto; touch-action: manipulation; }
 .chart .grid { stroke: var(--line); }
 .chart .axis { fill: var(--muted); font-size: 11px; }
 .chart .goal { stroke: var(--text); stroke-dasharray: 5 4; opacity: .55; }
@@ -111,7 +111,7 @@ input.huge { font-size: 2.4rem; font-weight: 800; text-align: center; }
 .sheet.full { height: 100%; }
 .sheet > header { display: flex; align-items: center; gap: 8px; }
 .sheet > header h2 { flex: 1; margin: 0; }
-@keyframes up { from { transform: translateY(30px); opacity: .4; } }
+@keyframes up { from { transform: translateY(30px); } }
 
 .toast { position: fixed; left: 14px; right: 14px; max-width: 532px; margin: 0 auto; top: calc(env(safe-area-inset-top) + 10px); background: var(--text); color: var(--bg); border-radius: 14px; padding: 12px 16px; z-index: 60; text-align: center; pointer-events: none; }
 .update { position: fixed; left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 2px solid var(--accent); border-radius: 16px; padding: 8px 12px; z-index: 28; }
