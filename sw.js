@@ -1,5 +1,5 @@
 // Önbellek öncelikli service worker. Dosya değişince VERSION artırılır (js/config.js ile aynı).
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const CACHE = `degisim-${VERSION}`;
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
