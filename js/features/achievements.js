@@ -1,4 +1,5 @@
 // Rozetler, kutlama ekranı ve tartı dışı başarılar.
+import { NOTE } from '../config.js';
 import { badgeInfo, byDate, formatDate, milestones, streak, today } from '../core/calc.js';
 import { allDates, put, remove, setKv, state } from '../db/store.js';
 import { button, card, empty, formSheet, h, toast } from '../ui/dom.js';
@@ -24,6 +25,21 @@ function confetti(canvas) {
   frame();
 }
 
+/** Konfetili tam ekran kart */
+function party(emoji, title, body, onClose) {
+  const canvas = h('canvas', { 'aria-hidden': 'true' });
+  const overlay = h('div', { class: 'party', role: 'dialog', 'aria-label': title }, canvas,
+    h('div', { class: 'party-box' },
+      h('div', { class: 'big' }, emoji), h('h2', {}, title), body,
+      button('Harika 💜', () => { overlay.remove(); onClose?.(); }, 'primary wide')));
+  document.body.append(overlay);
+  confetti(canvas);
+}
+
+export function showNote() {
+  if (state.seenNote !== NOTE.id) party('💌', NOTE.title, h('p', {}, NOTE.text), () => setKv('seenNote', NOTE.id));
+}
+
 /** Yeni dönüm noktalarını bir kez kutlar ve rozet olarak saklar. */
 export async function celebrate() {
   const earned = milestones({
@@ -33,14 +49,7 @@ export async function celebrate() {
   const fresh = earned.filter(id => !state.badges[id]);
   if (!fresh.length) return;
   await setKv('badges', { ...state.badges, ...Object.fromEntries(fresh.map(id => [id, today()])) });
-  const canvas = h('canvas', { 'aria-hidden': 'true' });
-  const overlay = h('div', { class: 'party', role: 'dialog', 'aria-label': 'Kutlama' }, canvas,
-    h('div', { class: 'party-box' },
-      h('div', { class: 'big' }, '🎉'), h('h2', {}, 'Tebrikler!'),
-      h('ul', {}, fresh.map(id => { const b = badgeInfo(id); return h('li', {}, `${b.emoji} ${b.title}`); })),
-      button('Harika 💜', () => overlay.remove(), 'primary wide')));
-  document.body.append(overlay);
-  confetti(canvas);
+  party('🎉', 'Tebrikler!', h('ul', {}, fresh.map(id => { const i = badgeInfo(id); return h('li', {}, `${i.emoji} ${i.title}`); })));
 }
 
 export function winForm(refresh, record) {

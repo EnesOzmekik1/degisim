@@ -1,6 +1,13 @@
 export const APP_NAME = 'Değişim';
-export const VERSION = '1.0.2'; // sw.js içindeki VERSION ile aynı olmalı
+export const VERSION = '1.0.3'; // sw.js içindeki VERSION ile aynı olmalı
 export const SCHEMA_VERSION = 1; // data.json şeması
+
+// Güncellemeyle gelen, bir kez gösterilen not. Yeni not için id'yi değiştir. Repo açıktır: kişisel bilgi yazma.
+export const NOTE = {
+  id: '2026-12-13',
+  title: 'Sana bir not var',
+  text: 'Ölçülerini yazıyorsun, kendine zaman ayırıyorsun; asıl değişim tam da böyle başlıyor. Tartı bazen inat eder, sen etme: yavaş da olsa yol alıyorsun. Bugün kendinle gurur duy, ben duyuyorum! 🌷 — Kardeşin',
+};
 
 export const HOME_SCALE = 'Ev tartısı';
 export const DIET_SCALE = 'Diyetisyen hassas tartı';

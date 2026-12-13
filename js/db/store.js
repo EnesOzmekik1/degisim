@@ -4,7 +4,7 @@ import { today } from '../core/calc.js';
 import { STORES } from '../core/schema.js';
 import { tx } from './idb.js';
 
-const KV = ['settings', 'pin', 'badges', 'lastBackup', 'since', 'lock'];
+const KV = ['settings', 'pin', 'badges', 'lastBackup', 'since', 'lock', 'seenNote'];
 export const state = {};
 
 export async function load() {

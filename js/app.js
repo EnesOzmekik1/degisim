@@ -1,7 +1,7 @@
 // Açılış ve yönlendirme.
 import { APP_NAME } from './config.js';
 import { load, state } from './db/store.js';
-import { achievementsView, celebrate } from './features/achievements.js';
+import { achievementsView, celebrate, showNote } from './features/achievements.js';
 import { caloriesView } from './features/calories.js';
 import { galleryView } from './features/gallery.js';
 import { homeView } from './features/home.js';
@@ -84,6 +84,7 @@ async function boot() {
   if (!state.settings.onboarded) { await onboarding(); applyTheme(); }
   addEventListener('hashchange', () => { closeSheets(); refresh(); });
   await refresh();
+  showNote();
 }
 
 boot().catch(e => {
